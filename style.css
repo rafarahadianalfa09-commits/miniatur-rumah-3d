@@ -1,0 +1,24 @@
+:root{--bg:#eaf3fb;--fg:#1d2b3a;--card:rgba(255,255,255,.85);--bd:#c5d6e6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a26;--fg:#e6eef7;--card:rgba(30,42,58,.85);--bd:#2f435b}}
+:root[data-theme="dark"]{--bg:#101a26;--fg:#e6eef7;--card:rgba(30,42,58,.85);--bd:#2f435b}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.ui{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);padding:14px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;backdrop-filter:blur(6px);pointer-events:auto}
+h1{font-size:1.05rem;margin:0 0 2px}
+p{margin:0;font-size:.8rem;opacity:.8}
+.btns{display:flex;flex-direction:column;gap:8px}
+button{pointer-events:auto;font:inherit;font-size:.85rem;color:var(--fg);background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px 12px;cursor:pointer}
+button:hover{border-color:var(--fg)}
+#info{position:fixed;left:14px;right:14px;bottom:calc(160px + env(safe-area-inset-bottom,0px));max-width:380px;display:none}
+#info h2{font-size:.95rem;margin:0 26px 4px 0}
+#info p{font-size:.85rem;opacity:.9;line-height:1.45}
+#infoClose{position:absolute;top:6px;right:8px;padding:2px 8px;font-size:1.1rem;border:none;background:transparent}
+button:disabled{opacity:.6;cursor:default}
+#log{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));max-width:420px;padding:0;overflow:hidden;font-family:ui-monospace,Menlo,Consolas,monospace;background:#0b1410;color:#7CFC9A;border-color:#1f3a2a}
+#logHead{font-size:.7rem;padding:5px 10px;background:#13281d;color:#a8e6bd;letter-spacing:.04em}
+#logBody{font-size:.75rem;line-height:1.45;padding:6px 10px;height:96px;overflow-y:auto}
+#logHead{cursor:pointer;display:flex;justify-content:space-between;user-select:none}
+#log.collapsed #logBody{display:none}
+#log.collapsed + #info{bottom:calc(60px + env(safe-area-inset-bottom,0px))}
